@@ -53,12 +53,10 @@ export const DashboardAdmin: React.FC = () => {
   const [tabValue, setTabValue] = useState(0);
   const [sortOrder, setSortOrder] = useState<"recente" | "antigo">("recente");
   const [statusFilter, setStatusFilter] = useState<string>("todos");
-  const [selectedOrder, setSelectedOrder] = useState<osService.OS | null>(null);
-  const [selectedClient, setSelectedClient] = useState<any | null>(null);
   const [clientsById, setClientsById] = useState<Record<string, any>>({});
-  const [orcamento, setOrcamento] = useState({ valor: "", descricao: "" });
+
   const { userProfile } = useAuth();
-  
+
   // UI: per-card expansion and per-card input state
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [statusById, setStatusById] = useState<Record<string, string>>({});
@@ -182,7 +180,6 @@ export const DashboardAdmin: React.FC = () => {
         ...s,
         [order.id!]: s[order.id!] ?? { valor: "", descricao: "" },
       }));
-      console.log(orcamento, selectedClient,selectedOrder)
     }
 
     // If admin opened the panel, mark as read and refresh that single order from backend
@@ -288,10 +285,7 @@ export const DashboardAdmin: React.FC = () => {
           value={tabValue}
           onChange={(_, val) => {
             setTabValue(val);
-            // Close any open details when switching tabs
-            setSelectedOrder(null);
-            setSelectedClient(null);
-            setOrcamento({ valor: "", descricao: "" });
+
             // Reset filters when changing tabs
             setStatusFilter("todos");
           }}
