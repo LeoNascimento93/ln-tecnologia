@@ -46,15 +46,6 @@ const STATUS_VALUES: Array<osService.OS["status"]> = [
   "Cancelada",
 ];
 
-const Label: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <Typography
-    variant="caption"
-    sx={{ color: "text.secondary", display: "block" }}
-  >
-    {children}
-  </Typography>
-);
-
 export const DashboardAdmin: React.FC = () => {
   const [orders, setOrders] = useState<osService.OS[]>([]);
   const [loading, setLoading] = useState(true);
@@ -66,12 +57,8 @@ export const DashboardAdmin: React.FC = () => {
   const [selectedClient, setSelectedClient] = useState<any | null>(null);
   const [clientsById, setClientsById] = useState<Record<string, any>>({});
   const [orcamento, setOrcamento] = useState({ valor: "", descricao: "" });
-  const [selectedStatus, setSelectedStatus] = useState<
-    osService.OS["status"] | string
-  >("");
-  const [observacao, setObservacao] = useState("");
   const { userProfile } = useAuth();
-
+  
   // UI: per-card expansion and per-card input state
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [statusById, setStatusById] = useState<Record<string, string>>({});
@@ -195,6 +182,7 @@ export const DashboardAdmin: React.FC = () => {
         ...s,
         [order.id!]: s[order.id!] ?? { valor: "", descricao: "" },
       }));
+      console.log(orcamento, selectedClient,selectedOrder)
     }
 
     // If admin opened the panel, mark as read and refresh that single order from backend

@@ -43,12 +43,6 @@ export const LandingPage: React.FC = () => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   };
 
-  const formatCEPDisplay = (digits: string) => {
-    if (!digits) return "";
-    const d = onlyDigits(digits);
-    return d.length > 5 ? `${d.slice(0, 5)}-${d.slice(5, 8)}` : d;
-  };
-
   const formatPhoneDisplay = (digits: string) => {
     const d = onlyDigits(digits);
     if (!d) return "";
